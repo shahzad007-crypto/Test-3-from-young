@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening Mastery | UTAS-Ibra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; }
+        
+        /* Red Bold 40PX Score Circle */
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border: 8px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 40px;
+            text-align: center;
+            line-height: 1.1;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .header-table td { border: 1px solid #000; padding: 10px; font-weight: bold; font-size: 1.1rem; }
+
+        .correct-choice { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; font-weight: bold; }
+        .wrong-choice { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; font-weight: bold; }
+        .cross-mark { color: #dc2626; font-weight: bold; margin-left: 10px; font-size: 1.5rem; }
+        
+        .locked-option { opacity: 0.7; cursor: not-allowed; }
+        
+        /* 28px Bold for specific instructional/target text */
+        .target-text { font-size: 28px !important; font-weight: 800 !important; }
+
+        input[type="text"] {
+            border-bottom: 2px solid #94a3b8;
+            outline: none;
+            padding: 2px 8px;
+            background: transparent;
+            transition: all 0.3s;
+        }
+        input[type="text"]:focus { border-bottom-color: #059669; }
+
+        .audio-container {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #059669;
+        }
+
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- Header Section -->
+        <header class="card p-8 bg-white">
+            <h1 class="text-center text-2xl font-black uppercase text-slate-900 mb-2">PREPARATORY STUDIES CENTER</h1>
+            <h2 class="text-center text-xl font-bold text-slate-800 mb-6">General Foundation Program – GE 3</h2>
+            
+            <table class="header-table">
+                <tr>
+                    <td width="30%">Learning Objectives:</td>
+                    <td width="20%">GE 3: GLO8</td>
+                    <td>Listening for Specific Information & Note Completion</td>
+                </tr>
+            </table>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 no-print">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Student Name:</label>
+                    <input type="text" id="student-name" class="p-2 border-b-2 border-slate-300">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">ID:</label>
+                    <input type="text" id="student-id" class="p-2 border-b-2 border-slate-300">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Group:</label>
+                    <input type="text" id="student-group" class="p-2 border-b-2 border-slate-300">
+                </div>
+            </div>
+        </header>
+
+        <!-- Result Area (Hidden initially) -->
+        <div id="top-result-area" class="hidden text-center bg-white p-8 rounded-xl shadow-lg border-4 border-red-200">
+            <div class="score-circle">
+                <span class="text-xs uppercase text-slate-500 font-normal">Marks</span>
+                <span id="top-score-text">0 / 10</span>
+            </div>
+            <p class="text-slate-800 font-bold text-xl">Submission Successful</p>
+            <p class="text-slate-500 text-sm mt-2">Take a screenshot of your result and send it to your instructor.</p>
+        </div>
+
+        <!-- New Track 1 Section based on a20t3l2.mp3 -->
+        <section class="card p-8">
+            <div class="flex items-center justify-between border-b-4 border-emerald-600 pb-4 mb-6">
+                <h3 class="text-2xl font-black text-slate-800 uppercase">Archaeology: The Bitcaster Site</h3>
+                <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm font-bold">10 Marks</span>
+            </div>
+            
+            <div class="audio-container no-print">
+                <p class="text-sm font-bold text-slate-600 mb-2 uppercase tracking-tighter">Listen to the archaeologist and complete the sentences below:</p>
+                <audio controls class="w-full">
+                    <source src="a20t3l2.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="space-y-6 target-text">
+                <div class="q-row">
+                    1. Hayden works as a full-time archaeologist for the local <input type="text" id="q1" data-ans="town council" class="w-64">.
+                </div>
+                <div class="q-row">
+                    2. The community project was originally set up by a charity called <input type="text" id="q2" data-ans="nha" class="w-32 text-center uppercase">.
+                </div>
+                <div class="q-row">
+                    3. The excavation is taking place next to the <input type="text" id="q3" data-ans="castle" class="w-48">.
+                </div>
+                <div class="q-row">
+                    4. The project began because a <input type="text" id="q4" data-ans="gold coin" class="w-48"> was discovered.
+                </div>
+                <div class="q-row">
+                    5. The object was found by a <input type="text" id="q5" data-ans="walker" class="w-48"> after a heavy rainstorm.
+                </div>
+                <div class="q-row">
+                    6. An amateur historian named <input type="text" id="q6" data-ans="peter swift" class="w-64"> suggested a village existed there.
+                </div>
+                <div class="q-row">
+                    7. Old drawings of the ruined buildings were located in the <input type="text" id="q7" data-ans="library" class="w-48 text-center">.
+                </div>
+                <div class="q-row">
+                    8. These historical drawings are about <input type="text" id="q8" data-ans="500" class="w-24 text-center"> years old.
+                </div>
+                <div class="q-row">
+                    9. The team has discovered many pieces of <input type="text" id="q9" data-ans="broken pots" class="w-56">.
+                </div>
+                <div class="q-row">
+                    10. The ancient inhabitants were skilled at making tools from <input type="text" id="q10" data-ans="animal bones" class="w-64">.
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Section -->
+        <div class="text-center py-10 no-print">
+            <button id="submit-btn" onclick="checkAnswers()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-5 px-16 rounded-full shadow-xl transition transform active:scale-95 text-xl uppercase tracking-widest">
+                Submit Worksheet
+            </button>
+        </div>
+
+        <footer class="text-center pb-20 text-slate-400 text-sm font-bold uppercase border-t pt-10">
+            Created by: Muhammad Shahzad_utas_Ibra_ Ge-3_ sem-2_2025-2026
+        </footer>
+
+    </div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+            const total = 10;
+            
+            // Check questions 1-10
+            for(let i = 1; i <= 10; i++) {
+                const el = document.getElementById('q' + i);
+                const userAns = el.value.trim().toLowerCase();
+                const correctAns = el.getAttribute('data-ans').toLowerCase();
+                
+                // Flexible matching for minor variations
+                if(userAns === correctAns) {
+                    el.classList.add('correct-choice');
+                    score++;
+                } else {
+                    el.classList.add('wrong-choice');
+                    el.insertAdjacentHTML('afterend', '<span class="cross-mark">❌</span>');
+                }
+                el.disabled = true;
+            }
+
+            // Update Result UI
+            document.getElementById('top-score-text').innerText = score + " / " + total;
+            document.getElementById('top-result-area').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+
+            // Scroll to results
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
